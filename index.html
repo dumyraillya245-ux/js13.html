@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота</title>
+</head>
+<body>
+
+    <h2>Завдання 1. Кольорові трикутники</h2>
+    <div id="triangles"></div>
+
+    <h2>Завдання 2. Шахівниця</h2>
+    <canvas id="chessboard" width="400" height="400"></canvas>
+
+    <script>
+
+    // let count = prompt("Скільки трикутників вивести?", "10");
+
+count = Number(count);
+
+if (Number.isInteger(count) && count > 0) {
+    let container = document.getElementById("triangles");
+
+    for (let i = 0; i < count; i++) {
+        let triangle = document.createElement("div");
+
+        triangle.style.width = "0";
+        triangle.style.height = "0";
+        triangle.style.borderLeft = "40px solid transparent";
+        triangle.style.borderRight = "40px solid transparent";
+        triangle.style.borderBottom = "70px solid rgb(" +
+            Math.floor(Math.random() * 256) + "," +
+            Math.floor(Math.random() * 256) + "," +
+            Math.floor(Math.random() * 256) + ")";
+
+        triangle.style.display = "inline-block";
+        triangle.style.margin = "10px";
+
+        container.appendChild(triangle);
+    }
+} else {
+    alert("Введіть правильну кількість трикутників!");
+}
+//let canvas = document.getElementById("chessboard");
+let ctx = canvas.getContext("2d");
+
+let size = 50;
+
+// Очищення поля
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+// Малювання шахівниці
+for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+
+        if ((row + col) % 2 === 0) {
+            ctx.fillStyle = "white";
+        } else {
+            ctx.fillStyle = "black";
+        }
+
+        ctx.fillRect(col * size, row * size, size, size);
+
+        ctx.strokeStyle = "gray";
+        ctx.strokeRect(col * size, row * size, size, size);
+    }
+}
+</script>
+</body>
+</html>
